@@ -1,0 +1,24 @@
+﻿@model List<Product>
+<a asp-action="Create" class="btn btn-primary">Add New Product</a>
+<table>devenv /clearcache
+devenv /updateconfiguration
+
+    <tr>
+        <th>Product ID</th>
+        <th>Product Name</th>
+        <th>Quantity</th>
+        <th>Price</th>
+    </tr>
+    @{
+        foreach (var product in Model) // Loop through each product in the model //Model is list of products which is passed from the controller
+        {
+            <tr>
+                <td>@product.ProductId</td>
+                <td>@product.ProductName</td>
+                <td>@product.Quantity</td>
+                <td>@product.Price</td>
+            </tr>
+        }
+    }
+    
+</table> 
