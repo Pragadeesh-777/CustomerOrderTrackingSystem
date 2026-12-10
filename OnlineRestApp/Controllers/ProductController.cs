@@ -13,28 +13,25 @@ namespace OnlineRestApp.Controllers
         {
             SqlConnection con = new SqlConnection();
             con.ConnectionString = "Server=PRAGADEESH\\MSSQLSERVER01;Database=BBAppDb;Trusted_Connection=True;TrustServerCertificate=True;";
-            con.Open(); // Open the connection to the database //Only one time to excuted
-            if (con.State == ConnectionState.Open)// Check if the connection is open
+            con.Open();
+            if (con.State == ConnectionState.Open)
             {
                 Console.WriteLine("Connection is open");
             }
-            else // Check if the connection is closed
+            else 
             {
                 Console.WriteLine("Connection is closed");
             }
-            SqlCommand com = new SqlCommand(); // Create a new SqlCommand
-            com.Connection = con;// Set the connection for the command
-            com.CommandText = "select * from  Product";// Set the command text to select all records from the Employee table
-            //com.BeginExecuteNonQuery(); // Execute the command asynchronously
-            //com.BeginExecuteReader(); // Execute the command asynchronously and return a SqlDataReader
+            SqlCommand com = new SqlCommand(); 
+            com.Connection = con;
+            com.CommandText = "select * from  Product";
             SqlDataReader dr = com.ExecuteReader(); 
-            // Execute the command and return a SqlDataReader points to the memory where the data is stored
-            List<Product> products = new List<Product>(); // Create a list to hold the products
-            if (dr.HasRows) // Check if the SqlDataReader has any rows
+            List<Product> products = new List<Product>(); 
+            if (dr.HasRows) 
             {
-                while (dr.Read()) // Read each row from the SqlDataReader
+                while (dr.Read()) 
                 {
-                    Product product = new Product(); // Create a new Product object why? because we need to store the data in the object its mandatory to create a new object or not 
+                    Product product = new Product(); 
                     product.ProductId = Convert.ToInt32(dr["ProductId"]);
                     product.ProductName = dr["ProductName"].ToString();
                     product.Quantity = dr["Quantity"].ToString();
@@ -42,7 +39,7 @@ namespace OnlineRestApp.Controllers
                     products.Add(product);
                 }
             }
-            return View(products);// Return the list of products to the view
+            return View(products);
         }
         public IActionResult SaveProduct(Product P)
         {
@@ -66,8 +63,6 @@ namespace OnlineRestApp.Controllers
             }
             cmd.ExecuteNonQuery();
             con.Close();
-            
-
             return RedirectToAction("DisplayAllProduct");
         }
         public IActionResult Create()
